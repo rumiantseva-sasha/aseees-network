@@ -285,6 +285,53 @@
   .tcard .tl span:last-child { color: var(--muted); white-space: nowrap; }
   .note { font-size: 14px; color: var(--muted); }
   @media (max-width: 1000px) { .tcards, .fcards { grid-template-columns: repeat(2, 1fr); } .ex2 { grid-template-columns: 1fr; } }
+  .mtog { display: none; }
+  @media (max-width: 760px) {
+    body { overflow-x: hidden; }
+    p, .fq p, .story p { text-align: left !important; text-align-last: auto !important; hyphens: auto; }
+    #head { top: 18px; padding: 0 14px; } #head h1 { font-size: 30px; } #head .span { font-size: 12px; } #head .lead { font-size: 14px; line-height: 1.45; margin-top: 8px; }
+    #head .lead p { margin-bottom: 6px; }
+    #stage { min-height: 0; height: 100svh; }
+    #howto { display: none !important; }
+    #bar { display: none; } #bar.mopen { display: flex; left: 10px; right: 10px; width: auto; top: 56px; bottom: auto; max-height: 70vh; background: var(--panel);
+      border-radius: 16px; padding: 12px; z-index: 8; opacity: 1 !important; pointer-events: auto; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+    #bar .legend { position: static; }
+    .mtog { position: absolute; top: 12px; right: 10px; z-index: 9; border: none; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600;
+      background: rgba(255,255,255,0.16); color: #fff; }
+    #bar.on ~ #barTog { display: block; }
+    #win { left: 8px; right: 8px; width: auto; top: auto; bottom: 8px; max-height: 48vh; }
+    .pop { left: 10px !important; right: 10px; max-width: none; }
+    .zoom { bottom: 10px !important; } .zoom span { display: none; }
+    #scrollHint { font-size: 12px; }
+    #tocBtn { font-size: 13px; top: auto; bottom: 12px; left: 10px; padding: 8px 13px; opacity: .92; } #toc { max-width: 86vw; top: 10px; max-height: calc(100svh - 70px); }
+    /* personal networks */
+    #explore { height: auto; min-height: 0; }
+    #exTitle { font-size: 26px; padding-top: 14px; }
+    #pathBar { padding: 0 12px 10px; } #pathBar > b { width: 100%; }
+    #pathBar .pwrap { flex: 1 1 0; min-width: 0; } #pathBar input { width: 100%; box-sizing: border-box; }
+    #exTools { margin-left: 0; width: 100%; } #exTools .tbtn { font-size: 13px; padding: 7px 11px; }
+    #exBody { flex-direction: column; }
+    #exWrap { flex: none; height: 72svh; order: -1; } #exWrap .legend { font-size: 12px; left: 10px; top: 8px; bottom: auto; gap: 3px; }
+    #exStory { width: auto; border-right: none; border-top: 1px solid rgba(255,255,255,0.08); padding: 12px 16px 24px; }
+    /* map */
+    .msec { height: 100svh; min-height: 560px; }
+    .mhead { top: 12px; padding: 0 10px; } .mhead h2 { font-size: 19px; padding: 0 70px 0 0; text-align: left; }
+    .mhead .uniS { width: auto !important; margin: 6px 0 0; } .mhead .uniS input { width: 100% !important; box-sizing: border-box; }
+    #come .mreg { top: 146px; left: 10px; right: auto; transform: none; flex-direction: row; gap: 6px; }
+    .mreg button { font-size: 12.5px; padding: 6px 10px; }
+    .cfTog { display: block; top: 12px; }
+    #come .cfil { display: none; } #come .cfil.mopen { display: block; left: 10px; right: 10px; width: auto; top: 60px; z-index: 8; background: var(--panel); }
+    .mpie { left: 10px; right: 10px; width: auto; top: auto !important; bottom: 10px; max-height: 42svh; z-index: 7; }
+    #comeLegend { left: 10px; right: 10px; bottom: 56px; font-size: 12.5px; flex-direction: row; flex-wrap: wrap; gap: 5px; }
+    #comeLegend .legnote, #comeLegend .ureset { display: none; } #comeLegend .li { padding: 4px 10px 4px 7px; } #comeLegend .dot { width: 11px; height: 11px; }
+    .mzoom { bottom: 12px; left: auto; right: 10px; transform: none; }
+    /* charts and tables */
+    .bars { grid-template-columns: minmax(90px, 38%) 1fr auto !important; font-size: 13px; gap: 6px 8px !important; }
+    table.st { font-size: 12px; display: block; overflow-x: auto; }
+    .fcards, .tcards { grid-template-columns: 1fr !important; }
+    .rolebars .rl { min-width: 0; font-size: 12px; }
+    h2.chap { font-size: 26px; } .fq h3 { font-size: 24px; }
+  }
 </style>
 </head>
 <body>
@@ -304,6 +351,7 @@
     <span class="mlink" id="methLink3" style="font-size:14px;align-self:flex-start;margin:2px 0 2px">How are fields and topics defined?</span>
     <button id="resetBtn">Reset filters</button>
   </div>
+  <button id="barTog" class="mtog">Filters ▾</button>
   <div class="pop" id="popYears"></div><div class="pop" id="popTime"></div><div class="pop" id="popArea"></div>
   <div id="win"><button id="winX">✕</button><div id="content"></div></div>
   <div class="zoom" id="zoomBox"><span style="font-size:15px">Scroll down to explore ↓</span><button id="zIn">+</button><button id="zOut">−</button></div>
@@ -370,6 +418,7 @@
     <div class="cbt"><button id="cReset">Reset</button><button id="cHow">How to use</button></div>
   </div>
   <div class="mreg"></div>
+  <button class="mtog cfTog">Filters ▾</button>
   <div class="mpie"></div>
   <div class="mzoom"><button class="mzIn">+</button><button class="mzOut">−</button></div>
 </section>
@@ -498,8 +547,9 @@ function fit(b, L, T, R, B) {
   return { k, x: (b.x0 + b.x1) / 2 - (L + w / 2 - W / 2) / k, y: (b.y0 + b.y1) / 2 - (T + h / 2 - H / 2) / k };
 }
 const headH = () => document.getElementById("head").offsetHeight + 50;
-const camStory = () => fit(bounds, 200, headH(), 200, 50);        // under the title and story
-const camFull = () => fit(bounds, 60, 40, 350, 30);               // full screen; controls and legend on the right
+const MOB = () => innerWidth < 760;
+const camStory = () => MOB() ? fit(bounds, 8, headH() - 20, 8, 40) : fit(bounds, 200, headH(), 200, 50);        // under the title and story
+const camFull = () => MOB() ? fit(bounds, 8, 70, 8, 70) : fit(bounds, 60, 40, 350, 30);               // full screen; controls and legend on the right
 const lerpCam = (a, b, t) => ({ k: a.k + (b.k - a.k) * t, x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
 const camFor = () => lerpCam(camStory(), camFull(), scrollP);
 const sx = x => (x - cam.x) * cam.k + W / 2, sy = y => (y - cam.y) * cam.k + H / 2;
@@ -509,7 +559,8 @@ function frameIds(ids) {                                           // fit the ca
   if (!ids.length) return;
   const xs = ids.map(i => home[i].x).sort((a, b) => a - b), ys = ids.map(i => home[i].y).sort((a, b) => a - b);
   const q = (a, t) => a[Math.floor(t * (a.length - 1))], lo = ids.length > 200 ? 0.01 : 0, hi = 1 - lo;
-  cam = fit({ x0: q(xs, lo), x1: q(xs, hi), y0: q(ys, lo), y1: q(ys, hi) }, (winOpen() ? 440 : 80), 60, 360, 60);
+  cam = MOB() ? fit({ x0: q(xs, lo), x1: q(xs, hi), y0: q(ys, lo), y1: q(ys, hi) }, 10, 70, 10, 60)
+              : fit({ x0: q(xs, lo), x1: q(xs, hi), y0: q(ys, lo), y1: q(ys, hi) }, (winOpen() ? 440 : 80), 60, 360, 60);
   cam.k = Math.max(initialK * 0.9, Math.min(initialK * 6, cam.k)); userCam = true;
 }
 const winOpen = () => document.getElementById("win").classList.contains("open");
@@ -562,9 +613,9 @@ function draw() {
     ctx.drawImage((netAff && FS.has(i)) || lit.has(i) || small ? SPR_STRONG[people[i].c] : SPR[people[i].c], X - R, Y - R, 2 * R, 2 * R);
   }
   ctx.globalAlpha = 1;
-  if (!small) { ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = "700 22px system-ui, sans-serif"; ctx.fillStyle = th.field; ctx.globalAlpha = linkFade;
+  if (!small) { ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = MOB() ? "700 14px system-ui, sans-serif" : "700 22px system-ui, sans-serif"; ctx.fillStyle = th.field; ctx.globalAlpha = linkFade;
     for (const [f, , , , , lx, ly] of FIELDS_G) if (story ? filters.fields.has(f) : fieldShown(f)) { const w = ctx.measureText(f).width;
-      ctx.fillText(f, Math.max(w / 2 + 340, Math.min(W - w / 2 - 12, sx(lx))), Math.max(20, Math.min(H - 20, sy(ly)))); }
+      ctx.fillText(f, Math.max(w / 2 + (MOB() ? 8 : 340), Math.min(W - w / 2 - (MOB() ? 8 : 12), sx(lx))), Math.max(20, Math.min(H - 20, sy(ly)))); }
     ctx.textAlign = "left"; ctx.globalAlpha = 1; }
   const boxes = []; labelBoxes = [];
   const label = (i, strong) => {
@@ -1368,8 +1419,9 @@ function MapView(mode, opts = {}) {
 
   const sx = x => (x - cam.x) * cam.k + W / 2, sy = y => (y - cam.y) * cam.k + H / 2;
   const bx = X => (X - W / 2) / cam.k + cam.x, by = Y => (Y - H / 2) / cam.k + cam.y;
+  const DS = () => W < 760 ? 0.5 : 1;                                // smaller dots on phones
   function fitBox(x0, y0, x1, y1) {
-    const L = 40, T = 100, R = 40, B = 40, w = W - L - R, h = H - T - B, k = 1.15 * Math.min(w / (x1 - x0 + 1e-6), h / (y1 - y0 + 1e-6));
+    const [L, T, R, B] = W < 760 ? [6, 190, 6, 120] : [40, 100, 40, 40]; w = W - L - R, h = H - T - B, k = (W < 760 ? 0.95 : 1.15) * Math.min(w / (x1 - x0 + 1e-6), h / (y1 - y0 + 1e-6));
     return { k, x: (x0 + x1) / 2 - (L + w / 2 - W / 2) / k, y: (y0 + y1) / 2 - (T + h / 2 - H / 2) / k };
   }
   let laid = false;
@@ -1381,7 +1433,7 @@ function MapView(mode, opts = {}) {
       let ax = ids.reduce((a, i) => a + NODES[i].x * NODES[i].p0, 0) / s, ay = ids.reduce((a, i) => a + NODES[i].y * NODES[i].p0, 0) / s;
       if (ANCHOR[ct]) [ax, ay] = ANCHOR[ct];
       ids.sort((a, b) => NODES[b].p0 - NODES[a].p0); let A = 0;
-      ids.forEach((i, k) => { const r = 1.3 + Math.sqrt(NODES[i].p0) * 0.5 + 0.7, rho = k ? Math.sqrt(A / Math.PI) + r * 0.6 : 0, an = k * 2.39996;
+      ids.forEach((i, k) => { const r = (1.3 + Math.sqrt(NODES[i].p0) * 0.5 + 0.7) * DS(), rho = k ? Math.sqrt(A / Math.PI) + r * 0.6 : 0, an = k * 2.39996;
         NODES[i].x = ax + rho * Math.cos(an) / kw; NODES[i].y = ay + rho * Math.sin(an) / kw; A += Math.PI * r * r * 1.1; }); });
     laid = true;
   }
@@ -1391,6 +1443,9 @@ function MapView(mode, opts = {}) {
     if (COME && (!laid || worldFit)) { if (!laid || !comeLayout.fit) { NODES.forEach(v => { if (v.x0 === undefined) { v.x0 = v.x; v.y0 = v.y; } v.x = v.x0; v.y = v.y0; }); comeLayout(); comeLayout.fit = worldFit; } }
     cam = view === HOME ? homeCam() : countryCam(view); draw(); }
   function homeCam() {
+    if (COME && W < 760 && laid) { const ns = NODES.filter(v => v.p0); const xs = ns.map(v => v.x), ys = ns.map(v => v.y);   // phones: frame all the clouds
+      const q = (a, t) => a.slice().sort((m, n) => m - n)[Math.floor(t * (a.length - 1))];
+      return fitBox(Math.min(...xs), q(ys, 0.002), Math.max(...xs), q(ys, 0.998)); }
     if (!US) return { ...worldCam };
     const [xa] = pj(37, -124.5), [xb] = pj(37, -67), [, ya] = pj(49.5, -96), [, yb] = pj(24.5, -96), px = (xb - xa) * 0.1, py = (yb - ya) * 0.12;
     return fitBox(xa - px, ya - py, xb + px, yb + py); }
@@ -1419,7 +1474,7 @@ function MapView(mode, opts = {}) {
   function goCountry(ct) { if (US) return; if (COME) { setCountry(byCountry.has(ct) ? ct : ""); return; } if (!byCountry.has(ct) && mode === "inst") return;
  view = ct; sel = -1; flyTo(countryCam(ct)); panel(); }
 
-  const nodeR = i => { const z = Math.sqrt(cam.k / worldCam.k); return mode === "inst" ? (1.3 + Math.sqrt(NODES[i].p) * 0.5) * Math.min(3, Math.max(1, z * 0.6))
+  const nodeR = i => { const z = Math.sqrt(cam.k / worldCam.k); return mode === "inst" ? (1.3 + Math.sqrt(NODES[i].p) * 0.5) * DS() * Math.min(3, Math.max(1, z * 0.6))
                                                                     : (3 + Math.sqrt(NODES[i].p) * 0.42); };
   const inCache = {}, LS = 1.5, LP = 20;      // cloud layer: 1.5 px per base unit (soft clouds need no more), 20 units of padding
   let LAYER = null; const LCACHE = new Map(), NA_CT = new Set(["USA", "Canada", "Mexico"]);
@@ -1692,7 +1747,7 @@ function MapView(mode, opts = {}) {
         const inR = v => r === "na" ? NA_CT.has(v.ct) : !NA_CT.has(v.ct) && v.x0 >= Math.min(...px) && v.x0 <= Math.max(...px) && v.y0 >= Math.min(...py) && v.y0 <= Math.max(...py);
         const ids = NODES.filter(v => v.p && inR(v)); if (!ids.length) return;
         const xs = ids.map(v => v.x), ys = ids.map(v => v.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-        const Lm = 250, Rm = 320, Tm = 110, Bm = 70, w = W - Lm - Rm, h = H - Tm - Bm, k = 0.92 * Math.min(w / (x1 - x0 + 1e-6), h / (y1 - y0 + 1e-6));
+        const [Lm, Rm, Tm, Bm] = W < 760 ? [10, 10, 190, 130] : [250, 320, 110, 70]; w = W - Lm - Rm, h = H - Tm - Bm, k = 0.92 * Math.min(w / (x1 - x0 + 1e-6), h / (y1 - y0 + 1e-6));
         flyTo({ k, x: (x0 + x1) / 2 - (Lm + w / 2 - W / 2) / k, y: (y0 + y1) / 2 - (Tm + h / 2 - H / 2) / k }); } else { const [lo0, la0, lo1, la1] = B[r], P = [pj(la0, lo0), pj(la1, lo0), pj(la0, lo1), pj(la1, lo1), pj((la0 + la1) / 2, lo0), pj((la0 + la1) / 2, lo1)];
         flyTo(fitBox(Math.min(...P.map(p => p[0])), Math.min(...P.map(p => p[1])), Math.max(...P.map(p => p[0])), Math.max(...P.map(p => p[1])))); } panel(); });
   }
@@ -1715,6 +1770,8 @@ function MapView(mode, opts = {}) {
   mapViews.push(api);
   return api;
 }
+document.getElementById("barTog").onclick = e => { const b = document.getElementById("bar"), o = b.classList.toggle("mopen"); e.target.textContent = o ? "Close ✕" : "Filters ▾"; };
+document.querySelector("#come .cfTog").onclick = e => { const b = document.querySelector("#come .cfil"), o = b.classList.toggle("mopen"); e.target.textContent = o ? "Close ✕" : "Filters ▾"; };
 const comeMap = MapView("come", { sec: "come", onCountry: ct => { const s = document.getElementById("cCountry"); if (s) s.value = ct; } });
 comeMap.resize(); comeMap.panel();
 [["comeLegend", comeMap]].forEach(([id, M]) => { const el = document.getElementById(id);

@@ -7,8 +7,16 @@ At ASEEES (the Association for Slavic, East European, and Eurasian Studies), peo
 ## Contents
 
 - **General overview & fields:** what people study at ASEEES (Literature & Arts, History, Sociology, Political Science), how topics changed, how wars and revolutions reached the program, and which field is the most open.
+
+![The network of co-panelists](images/network-overview.png)
+
 - **Personal networks:** find any participant and see everyone they shared a panel with, or find the shortest chain of co-panelists between two people. 
+
+![Personal Networks](images/ASEEES network - Joan Neuberger.png)
+
 - **Geographical perspective:** a map of the universities participants come from, which countries grow fastest, and how sanctions and war changed Russian and Ukrainian affiliations.
+
+![Participants by country of their (first) affiliation](images/affiliations.png)
 
 ## Data
 

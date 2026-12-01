@@ -1,4 +1,4 @@
-# Friends at ASEEES
+# [Friends at ASEEES](https://rumiantseva-sasha.github.io/aseees-network/)
 
 **An interactive story about who meets whom at the ASEEES conventions, 1994–2025.**
 
